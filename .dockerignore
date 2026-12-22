@@ -1,0 +1,14 @@
+venv
+.venv
+__pycache__
+*.pyc
+erp-ui
+.git
+.gitignore
+.env
+.env.example
+*.sql
+SQLQuery*
+docker-compose.yml
+Dockerfile
+.vscode

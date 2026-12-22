@@ -1,0 +1,75 @@
+# ERP Akıllı Stok ve Envanter Yönetim Platformu - Docker kurulumu
+# Başlatmak için:  docker compose up --build
+# Durdurmak için:  docker compose down        (veriler korunur)
+# Verileri de silmek için: docker compose down -v
+
+name: erp-depo
+
+services:
+  # 1) Veritabanı: SQL Server (Express)
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Express"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?.env dosyasında MSSQL_SA_PASSWORD yazılmalı}"
+      TZ: "Europe/Istanbul"
+    ports:
+      # SSMS ile bağlanmak istersen: localhost,14333  (kullanıcı: sa)
+      - "14333:1433"
+    volumes:
+      - erp_sqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  # 2) Tek seferlik iş: veritabanı yoksa şemayı kurar, varsa dokunmaz
+  db-hazirla:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+    volumes:
+      - ./docker:/docker:ro
+    entrypoint: ["/bin/bash", "/docker/db-hazirla.sh"]
+    restart: "no"
+
+  # 3) Backend: FastAPI
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db-hazirla:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: "mssql+pyodbc://sa:${MSSQL_SA_PASSWORD}@db:1433/depo_yonetim_db?driver=ODBC+Driver+18+for+SQL+Server&TrustServerCertificate=yes"
+      SECRET_KEY: "${SECRET_KEY:?.env dosyasında SECRET_KEY yazılmalı}"
+      UYGULAMA_ADRESI: "${UYGULAMA_ADRESI:-http://localhost:5173}"
+      ILK_YONETICI_AD: "${ILK_YONETICI_AD:-Sistem Yöneticisi}"
+      ILK_YONETICI_EPOSTA: "${ILK_YONETICI_EPOSTA:?.env dosyasında ILK_YONETICI_EPOSTA yazılmalı}"
+      SMTP_SUNUCU: "${SMTP_SUNUCU:-}"
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_KULLANICI: "${SMTP_KULLANICI:-}"
+      SMTP_SIFRE: "${SMTP_SIFRE:-}"
+      SMTP_GONDEREN: "${SMTP_GONDEREN:-}"
+      TZ: "Europe/Istanbul"
+    ports:
+      - "8000:8000"
+
+  # 4) Arayüz: React (derlenip nginx ile sunulur)
+  web:
+    build: ./erp-ui
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+
+volumes:
+  erp_sqldata:

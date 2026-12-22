@@ -1,0 +1,18 @@
+# Gizli bilgiler (asla paylaşılmaz)
+.env
+
+# Python / Node
+venv/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+erp-ui/node_modules/
+erp-ui/dist/
+
+# Kişisel SQL not dosyaları (içlerinde şifre hash'i olabilir)
+SQLQuery*.sql
+depo_yonetim_db.sql
+depo_yonetim_db_guncel.sql
+
+.vscode/
