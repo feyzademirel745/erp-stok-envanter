@@ -2,7 +2,11 @@
 
 Depo ve stok operasyonlarını tek ekrandan yönetmeye yarayan, rol tabanlı yetkilendirmeli full-stack web uygulaması. Ürün/lot takibi, çoklu depo ve raf lokasyonu, FIFO'ya göre stok çıkışı, kritik stok uyarıları, tedarikçi siparişleri, maliyet raporları ve PDF/Excel/CSV çıktıları içerir.
 
-> **Canlı demo:** _(yayına alındığında buraya eklenecek)_
+> **Canlı demo:** https://erp-arayuz.onrender.com
+>
+> **API dokümantasyonu (Swagger):** https://erp-api-4a8f.onrender.com/docs
+>
+> Not: Ücretsiz barındırma kullanıldığı için sistem 15 dakika boşta kalınca uyur. İlk açılışta 30-60 saniye beklemek gerekebilir.
 
 ## İçindekiler
 1. [Özellikler](#özellikler)
