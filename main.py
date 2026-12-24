@@ -35,7 +35,7 @@ ROL_ESLEME = {
     "Depo Sorumlusu": "depo_sorumlusu",
     "Satın Alma Uzmanı": "satin_alma_uzmani",
 }
-SECRET_KEY = os.getenv("SECRET_KEY", "erp_wms_cok_gizli_guvenlik_anahtari_2026")
+SECRET_KEY = os.getenv("SECRET_KEY", "yerel-gelistirme-icin-gecici-anahtar")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 #token geçerlilik süresii
 
