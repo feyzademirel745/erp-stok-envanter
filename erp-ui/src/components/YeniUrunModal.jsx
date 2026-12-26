@@ -164,8 +164,13 @@ export default function YeniUrunModal({ lookups, onClose, onSaved }) {
               onChange={set('kritik_stok_esigi')}
             />
           </F>
-          <F id="gorsel" label="Görsel adresi">
+                    <F id="gorsel" label="Görsel adresi" wide>
             <input id="gorsel" value={f.gorsel_url} onChange={set('gorsel_url')} />
+            {/^https?:\/\//i.test(f.gorsel_url) && (
+              <a href={f.gorsel_url} target="_blank" rel="noreferrer" style={{ fontSize: '0.85rem' }}>
+                Adresi yeni sekmede aç ↗
+              </a>
+            )}
           </F>
 
           <div className="field wide">
