@@ -69,7 +69,12 @@ function Field({ f, value, onChange, lookups }) {
           </span>
         )}
       </label>
-      {input}
+            {input}
+      {f.name === 'gorsel_url' && value && /^https?:\/\//i.test(value) && (
+        <a href={value} target="_blank" rel="noreferrer" style={{ fontSize: '0.85rem' }}>
+          Adresi yeni sekmede aç ↗
+        </a>
+      )}
       {f.help && <small>{f.help}</small>}
     </div>
   )
