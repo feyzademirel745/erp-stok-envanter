@@ -30,26 +30,6 @@ export const CRUD_PAGES = [
     silUyarisi:
       'kaydı silinecek. Stok geçmişi (lot, hareket, sipariş) varsa ürün silinmez, arşivlenir: listelerden kalkar, geçmiş kayıtları ve raporları korunur. Stokta ürün varsa önce stoğu sıfırlamanız gerekir.',
     columns: [
-            {
-        key: 'gorsel_url',
-        label: 'Görsel',
-        render: (r) =>
-          r.gorsel_url ? (
-            <a href={r.gorsel_url} target="_blank" rel="noreferrer" title="Büyük aç">
-              <img
-                src={r.gorsel_url}
-                alt={r.urun_adi}
-                referrerPolicy="no-referrer"
-                style={{ width: 44, height: 44, objectFit: 'cover', borderRadius: 6, display: 'block' }}
-                onError={(e) => {
-                  e.currentTarget.replaceWith(document.createTextNode('Açılamadı'))
-                }}
-              />
-            </a>
-          ) : (
-            '—'
-          ),
-      },
       { key: 'stok_kodu', label: 'Stok kodu' },
       { key: 'urun_adi', label: 'Ürün adı' },
       { key: 'barkod', label: 'Barkod' },
